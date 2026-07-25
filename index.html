@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shruti Gaikwad | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        heading: ['Space Grotesk', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        ink: {
+                            50: '#f0f4ff',
+                            100: '#dbe4ff',
+                            200: '#bac8ff',
+                            300: '#91a7ff',
+                            400: '#748ffc',
+                            500: '#5c7cfa',
+                            600: '#4c6ef5',
+                            700: '#4263eb',
+                            800: '#3b5bdb',
+                            900: '#364fc7',
+                        },
+                        surface: {
+                            50: '#fafafa',
+                            100: '#f4f4f5',
+                            200: '#e4e4e7',
+                            300: '#d4d4d8',
+                            400: '#a1a1aa',
+                            500: '#71717a',
+                            600: '#52525b',
+                            700: '#3f3f46',
+                            800: '#27272a',
+                            900: '#18181b',
+                            950: '#09090b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #4c6ef5; border-radius: 10px; }
+
+        /* --- Animations --- */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideLeft {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes slideRight {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            70% { transform: scale(1.05); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        @keyframes blink-caret {
+            0%, 100% { border-color: transparent; }
+            50% { border-color: #4c6ef5; }
+        }
+        @keyframes morphBg {
+            0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+            50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+        }
+        @keyframes grain {
+            0%, 100% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -10%); }
+            20% { transform: translate(-15%, 5%); }
+            30% { transform: translate(7%, -25%); }
+            40% { transform: translate(-5%, 25%); }
+            50% { transform: translate(-15%, 10%); }
+            60% { transform: translate(15%, 0%); }
+            70% { transform: translate(0%, 15%); }
+            80% { transform: translate(3%, 35%); }
+            90% { transform: translate(-10%, 10%); }
+        }
+
+        .anim-slide-up { animation: slideUp 0.7s ease-out both; }
+        .anim-slide-left { animation: slideLeft 0.7s ease-out both; }
+        .anim-slide-right { animation: slideRight 0.7s ease-out both; }
+        .anim-pop { animation: popIn 0.6s ease-out both; }
+        .anim-float { animation: float 4s ease-in-out infinite; }
+        .anim-spin-slow { animation: spin-slow 20s linear infinite; }
+        .anim-morph { animation: morphBg 8s ease-in-out infinite; }
+
+        .d1 { animation-delay: 0.1s; }
+        .d2 { animation-delay: 0.2s; }
+        .d3 { animation-delay: 0.3s; }
+        .d4 { animation-delay: 0.4s; }
+        .d5 { animation-delay: 0.5s; }
+        .d6 { animation-delay: 0.6s; }
+
+        /* Scroll reveal */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-l { opacity: 0; transform: translateX(-50px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-l.visible { opacity: 1; transform: translateX(0); }
+        .reveal-r { opacity: 0; transform: translateX(50px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-r.visible { opacity: 1; transform: translateX(0); }
+        .reveal-s { opacity: 0; transform: scale(0.85); transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-s.visible { opacity: 1; transform: scale(1); }
+
+        /* Nav glass */
+        .nav-glass { backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+
+        /* Photo ring */
+        .photo-ring {
+            position: relative;
+        }
+        .photo-ring::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid #4c6ef5;
+            animation: spin-slow 12s linear infinite;
+        }
+        .photo-ring::after {
+            content: '';
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            border: 1px dashed rgba(76, 110, 245, 0.3);
+            animation: spin-slow 20s linear infinite reverse;
+        }
+
+        /* Card lift */
+        .card-lift {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+        }
+        .card-lift:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        .dark .card-lift:hover {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Image zoom */
+        .img-zoom { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .card-lift:hover .img-zoom { transform: scale(1.08); }
+
+        /* Button */
+        .btn-fill {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .btn-fill::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.12);
+            transition: left 0.4s ease;
+        }
+        .btn-fill:hover::before { left: 0; }
+
+        /* Tag */
+        .tag-pill {
+            transition: all 0.25s ease;
+        }
+        .tag-pill:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Hamburger */
+        .ham span { transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+        .ham.on span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .ham.on span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .ham.on span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* Form focus ring */
+        .field { transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+        .field:focus { box-shadow: 0 0 0 3px rgba(76, 110, 245, 0.15); }
+
+        /* Resume Modal */
+        .resume-overlay {
+            position: fixed; inset: 0; z-index: 100;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.35s ease;
+        }
+        .resume-overlay.open { opacity: 1; pointer-events: auto; }
+        .resume-modal {
+            width: 90vw; max-width: 900px; height: 85vh;
+            background: white; border-radius: 1rem;
+            display: flex; flex-direction: column;
+            transform: translateY(30px) scale(0.95);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+        .dark .resume-modal { background: #18181b; }
+        .resume-overlay.open .resume-modal { transform: translateY(0) scale(1); }
+        .resume-modal-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid #e4e4e7;
+        }
+        .dark .resume-modal-header { border-color: #27272a; }
+        .resume-modal-body { flex: 1; overflow: auto; }
+        .resume-modal-body iframe {
+            width: 100%; height: 100%; border: none;
+        }
+
+        /* Typing */
+        .typing-wrap {
+            overflow: hidden;
+            border-right: 2.5px solid #4c6ef5;
+            white-space: nowrap;
+            animation: typing 2.2s steps(28) 0.8s forwards, blink-caret 0.75s step-end infinite;
+            width: 0;
+            display: inline-block;
+        }
+
+        /* Section divider dots */
+        .dot-divider {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+        .dot-divider span {
+            width: 4px; height: 4px; border-radius: 50%;
+            background: #a1a1aa;
+        }
+        .dot-divider span:first-child { background: #4c6ef5; }
+
+        /* Grain overlay */
+        .grain::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        /* Smooth dark mode */
+        html, body { transition: background-color 0.4s ease, color 0.4s ease; }
+
+        /* Grid pattern bg (SVG) */
+        .grid-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M40 0v40M0 0h40' stroke='%234c6ef5' stroke-width='0.5' opacity='0.06' fill='none'/%3E%3C/svg%3E");
+        }
+        .dark .grid-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h40v40H0z' fill='none'/%3E%3Cpath d='M40 0v40M0 0h40' stroke='%234c6ef5' stroke-width='0.5' opacity='0.1' fill='none'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-white text-surface-900 dark:bg-surface-950 dark:text-surface-100">
+
+    <!-- ============ NAVBAR ============ -->
+    <nav id="nav" class="fixed top-0 w-full z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#hero" class="font-heading text-xl font-bold tracking-tight">
+                <span class="text-ink-600 dark:text-ink-400">S</span>hruti<span class="text-ink-600 dark:text-ink-400">.</span>
+            </a>
+            <!-- Desktop links -->
+            <div class="hidden md:flex items-center gap-7">
+                <a href="#about" class="nav-link text-[13px] font-medium text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors duration-300">About</a>
+                <a href="#education" class="nav-link text-[13px] font-medium text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors duration-300">Education</a>
+                <a href="#skills" class="nav-link text-[13px] font-medium text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors duration-300">Skills</a>
+                <a href="#projects" class="nav-link text-[13px] font-medium text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors duration-300">Projects</a>
+                <a href="#experience" class="nav-link text-[13px] font-medium text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors duration-300">Experience</a>
+                <a href="#resume" class="nav-link text-[13px] font-medium text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors duration-300">Resume</a>
+                <a href="#contact" class="nav-link text-[13px] font-medium text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors duration-300">Contact</a>
+                <button id="themeBtn" class="w-9 h-9 rounded-full border border-surface-200 dark:border-surface-700 flex items-center justify-center hover:border-ink-400 dark:hover:border-ink-500 transition-colors" aria-label="Toggle theme">
+                    <i class="fas fa-sun text-surface-500 dark:text-ink-400 text-xs"></i>
+                </button>
+            </div>
+            <!-- Mobile -->
+            <div class="md:hidden flex items-center gap-3">
+                <button id="themeBtnM" class="w-9 h-9 rounded-full border border-surface-200 dark:border-surface-700 flex items-center justify-center transition-colors" aria-label="Toggle theme">
+                    <i class="fas fa-sun text-surface-500 dark:text-ink-400 text-xs"></i>
+                </button>
+                <button id="hamBtn" class="ham w-8 h-8 flex flex-col items-center justify-center gap-1.5" aria-label="Menu">
+                    <span class="block w-5 h-[1.5px] bg-surface-900 dark:bg-white rounded-full"></span>
+                    <span class="block w-5 h-[1.5px] bg-surface-900 dark:bg-white rounded-full"></span>
+                    <span class="block w-3.5 h-[1.5px] bg-surface-900 dark:bg-white rounded-full ml-auto"></span>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobMenu" class="md:hidden hidden bg-white/95 dark:bg-surface-950/95 nav-glass border-t border-surface-100 dark:border-surface-800">
+            <div class="px-6 py-5 flex flex-col gap-1">
+                <a href="#about" class="mob-link text-sm font-medium text-surface-600 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 py-2.5 transition-colors">About</a>
+                <a href="#education" class="mob-link text-sm font-medium text-surface-600 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 py-2.5 transition-colors">Education</a>
+                <a href="#skills" class="mob-link text-sm font-medium text-surface-600 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 py-2.5 transition-colors">Skills</a>
+                <a href="#projects" class="mob-link text-sm font-medium text-surface-600 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 py-2.5 transition-colors">Projects</a>
+                <a href="#experience" class="mob-link text-sm font-medium text-surface-600 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 py-2.5 transition-colors">Experience</a>
+                <a href="#resume" class="mob-link text-sm font-medium text-surface-600 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 py-2.5 transition-colors">Resume</a>
+                <a href="#contact" class="mob-link text-sm font-medium text-surface-600 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 py-2.5 transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <section id="hero" class="min-h-screen flex items-center relative overflow-hidden grid-bg">
+        <!-- Decorative -->
+        <div class="absolute top-24 right-[10%] w-64 h-64 rounded-full bg-ink-100/40 dark:bg-ink-900/20 blur-[80px] anim-float"></div>
+        <div class="absolute bottom-20 left-[5%] w-80 h-80 rounded-full bg-ink-50/50 dark:bg-ink-900/10 blur-[100px] anim-float" style="animation-delay:2s;"></div>
+        <!-- Spinning ring -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] md:w-[600px] md:h-[600px] border border-surface-200/50 dark:border-surface-800/50 rounded-full anim-spin-slow opacity-40"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[360px] h-[360px] md:w-[450px] md:h-[450px] border border-dashed border-surface-200/30 dark:border-surface-800/30 rounded-full anim-spin-slow" style="animation-direction:reverse; animation-duration:30s;"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 w-full pt-24 pb-16">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+                <!-- Left: Text -->
+                <div>
+                    <div class="anim-slide-up">
+                        <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-ink-600 dark:text-ink-400 mb-6">
+                            <span class="w-8 h-px bg-ink-600 dark:bg-ink-400"></span>
+                            MERN Stack Developer
+                        </span>
+                    </div>
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-heading font-bold leading-[1.05] mb-6 anim-slide-up d1">
+                        Shruti<br>
+                        <span class="text-surface-300 dark:text-surface-700">Gaikwad</span>
+                    </h1>
+                    <div class="h-10 mb-6 anim-slide-up d2">
+                        <span class="typing-wrap text-lg sm:text-xl font-medium text-ink-600 dark:text-ink-400"></span>
+                    </div>
+                    <p class="text-surface-500 dark:text-surface-400 text-base leading-relaxed max-w-lg mb-10 anim-slide-up d3">
+                        Passionate about building clean, scalable web applications with modern technologies. Let's create something amazing together.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 anim-slide-up d4">
+                        <a href="#projects" class="btn-fill inline-flex items-center gap-2.5 px-7 py-3.5 bg-ink-600 hover:bg-ink-700 text-white rounded-xl font-semibold text-sm shadow-lg shadow-ink-600/20">
+                            View Projects
+                            <i class="fas fa-arrow-right text-[11px]"></i>
+                        </a>
+                        
+
+                        <a
+    href="./assets/resume/shrutis_resume.pdf"
+    target="_blank"
+    class="inline-flex items-center gap-2.5 px-8 py-3.5 border border-surface-300 dark:border-surface-700 hover:border-ink-500 dark:hover:border-ink-500 rounded-xl font-semibold text-sm transition-colors duration-300">
+    <i class="fas fa-eye text-[11px]"></i>
+    View Resume
+</a>
+                        <a href="./assets/resume/shrutis_resume.pdf" download class="inline-flex items-center gap-2.5 px-7 py-3.5 border border-surface-300 dark:border-surface-700 hover:border-ink-500 dark:hover:border-ink-500 rounded-xl font-semibold text-sm transition-colors duration-300">
+                            <i class="fas fa-download text-[11px]"></i>
+                            Download
+                        </a>
+                    </div>
+                    <div class="flex items-center gap-3 mt-10 anim-slide-up d5">
+                        <a href="https://linkedin.com/in/shruti-gaikwad-9270bb308" target="_blank" class="w-10 h-10 rounded-xl border border-surface-200 dark:border-surface-700 flex items-center justify-center text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 hover:border-ink-400 transition-all duration-300">
+                            <i class="fab fa-linkedin-in text-sm"></i>
+                        </a>
+                        <a href="https://github.com/shrutigaikwad" target="_blank" class="w-10 h-10 rounded-xl border border-surface-200 dark:border-surface-700 flex items-center justify-center text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 hover:border-ink-400 transition-all duration-300">
+                            <i class="fab fa-github text-sm"></i>
+                        </a>
+                        <a href="mailto:gaikwadshrutii0115@gmail.com" class="w-10 h-10 rounded-xl border border-surface-200 dark:border-surface-700 flex items-center justify-center text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 hover:border-ink-400 transition-all duration-300">
+                            <i class="fas fa-envelope text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Photo -->
+                <div class="flex justify-center lg:justify-end anim-slide-left d3">
+                    <div class="relative">
+                        <!-- Decorative squares -->
+                        <div class="absolute -top-6 -left-6 w-20 h-20 border-2 border-ink-200 dark:border-ink-800 rounded-2xl anim-float" style="animation-delay:1s;"></div>
+                        <div class="absolute -bottom-4 -right-4 w-14 h-14 bg-ink-600 dark:bg-ink-500 rounded-xl anim-float" style="animation-delay:0.5s;"></div>
+                        <!-- Photo container -->
+                        <!-- <div class="photo-ring w-72 h-72 sm:w-80 sm:h-80 lg:w-[340px] lg:h-[340px] rounded-full overflow-hidden bg-surface-100 dark:bg-surface-800 border-4 border-white dark:border-surface-900 shadow-2xl shadow-surface-900/10 dark:shadow-black/30">
+                            <img src="./assets/photo/shrutii.png" alt="Shruti Gaikwad" class="w-full h-full object-cover">
+                        </div> -->
+
+                        <div class="relative flex items-center justify-center">
+    <!-- Decorative Shapes -->
+    <div class="absolute -top-6 -left-6 w-20 h-20 border-2 border-ink-200 dark:border-ink-800 rounded-2xl anim-float" style="animation-delay:1s;"></div>
+
+    <div class="absolute -bottom-4 -right-4 w-14 h-14 bg-ink-600 dark:bg-ink-500 rounded-xl anim-float" style="animation-delay:0.5s;"></div>
+
+    <!-- Photo -->
+    <div class="photo-ring w-72 h-72 sm:w-80 sm:h-80 lg:w-[340px] lg:h-[340px] rounded-full overflow-hidden border-4 border-white dark:border-surface-900 shadow-2xl">
+        <img
+            src="./assets/photo/shrutii.png"
+            alt="Shruti Gaikwad"
+            class="w-full h-full object-cover object-top scale-110 transition-all duration-300"
+        >
+    </div>
+</div>
+                        <!-- Status badge -->
+                        <div class="absolute bottom-6 -left-2 bg-white dark:bg-surface-800 rounded-2xl px-4 py-2.5 shadow-lg shadow-surface-900/5 dark:shadow-black/20 border border-surface-100 dark:border-surface-700 anim-pop d5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                                <span class="text-xs font-semibold text-surface-700 dark:text-surface-300">Open to Work</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 anim-slide-up d6">
+            <span class="text-[10px] font-semibold tracking-widest uppercase text-surface-400 dark:text-surface-600">Scroll</span>
+            <div class="w-5 h-8 rounded-full border border-surface-300 dark:border-surface-700 flex items-start justify-center p-1">
+                <div class="w-1 h-2 bg-ink-500 rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="py-28 bg-surface-50 dark:bg-surface-900/50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-ink-600 dark:text-ink-400 mb-4">
+                    <span class="w-8 h-px bg-ink-600 dark:bg-ink-400"></span>
+                    About Me
+                    <span class="w-8 h-px bg-ink-600 dark:bg-ink-400"></span>
+                </span>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold">Get to Know Me</h2>
+            </div>
+            <div class="grid lg:grid-cols-5 gap-12 lg:gap-16 items-center">
+                <!-- Photo side -->
+                <div class="lg:col-span-2 reveal-l">
+                    <div class="relative max-w-sm mx-auto">
+                        <div class="aspect-[4/5] rounded-3xl overflow-hidden bg-surface-200 dark:bg-surface-800 border border-surface-200 dark:border-surface-700">
+                            
+                            <img src="./assets/photo/shrutii.png" alt="Shruti Gaikwad" class="w-full h-full object-cover">
+                        </div>
+                        <!-- Floating stat card -->
+                        <div class="absolute -bottom-5 -right-5 bg-white dark:bg-surface-800 rounded-2xl p-4 shadow-xl shadow-surface-900/5 dark:shadow-black/20 border border-surface-100 dark:border-surface-700 anim-float">
+                            <div class="text-center">
+                                <p class="text-2xl font-heading font-bold text-ink-600 dark:text-ink-400">1+</p>
+                                <p class="text-[10px] font-semibold text-surface-500 uppercase tracking-wide">Year Exp</p>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -left-4 w-16 h-16 border-2 border-ink-200 dark:border-ink-800 rounded-2xl -z-10 anim-float" style="animation-delay:1.5s;"></div>
+                    </div>
+                </div>
+                <!-- Text side -->
+                <div class="lg:col-span-3 reveal-r">
+                    <h3 class="text-2xl font-heading font-bold mb-4">MERN Stack Developer</h3>
+                    <p class="text-surface-500 dark:text-surface-400 leading-relaxed mb-8 text-[15px]">
+                        MERN Stack Developer with expertise in React.js, JavaScript, TypeScript, Node.js, Express.js, and MongoDB. Skilled in building responsive web applications, developing RESTful APIs, implementing Redux Toolkit for state management, and creating modern user interfaces using Tailwind CSS and Material UI. Passionate about writing clean, scalable, and maintainable code.
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-surface-800/60 border border-surface-100 dark:border-surface-800">
+                            <div class="w-10 h-10 rounded-lg bg-ink-50 dark:bg-ink-900/30 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-ink-500 dark:text-ink-400 text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-semibold uppercase tracking-wider text-surface-400">Location</p>
+                                <p class="text-sm font-medium">Chh. Sambhajinagar, MH</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-surface-800/60 border border-surface-100 dark:border-surface-800">
+                            <div class="w-10 h-10 rounded-lg bg-ink-50 dark:bg-ink-900/30 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-language text-ink-500 dark:text-ink-400 text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-semibold uppercase tracking-wider text-surface-400">Languages</p>
+                                <p class="text-sm font-medium">Marathi, Hindi, English</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-surface-800/60 border border-surface-100 dark:border-surface-800">
+                            <div class="w-10 h-10 rounded-lg bg-ink-50 dark:bg-ink-900/30 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-graduation-cap text-ink-500 dark:text-ink-400 text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-semibold uppercase tracking-wider text-surface-400">Education</p>
+                                <p class="text-sm font-medium">MCA - 7.8 CGPA</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-surface-800/60 border border-surface-100 dark:border-surface-800">
+                            <div class="w-10 h-10 rounded-lg bg-ink-50 dark:bg-ink-900/30 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-briefcase text-ink-500 dark:text-ink-400 text-xs"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-semibold uppercase tracking-wider text-surface-400">Experience</p>
+                                <p class="text-sm font-medium">1 Year Professional</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#contact" class="btn-fill inline-flex items-center gap-2 px-6 py-3 bg-ink-600 hover:bg-ink-700 text-white rounded-xl font-semibold text-sm shadow-lg shadow-ink-600/20">
+                        Let's Talk <i class="fas fa-arrow-right text-[11px]"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ EDUCATION ============ -->
+    <section id="education" class="py-28">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-ink-600 dark:text-ink-400 mb-4">
+                    <span class="w-8 h-px bg-ink-600 dark:bg-ink-400"></span>
+                    Education
+                    <span class="w-8 h-px bg-ink-600 dark:bg-ink-400"></span>
+                </span>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold">My Education</h2>
+            </div>
+            <div class="max-w-3xl mx-auto space-y-8">
+                <!-- Card 1 -->
+                <div class="reveal card-lift bg-surface-50 dark:bg-surface-900/50 rounded-3xl p-8 border border-surface-200/60 dark:border-surface-800 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-ink-50 dark:bg-ink-900/20 rounded-bl-[80px]"></div>
+                    <div class="relative">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-ink-600 dark:text-ink-400 bg-ink-50 dark:bg-ink-900/20 px-3 py-1.5 rounded-lg w-fit">
+                                <i class="fas fa-calendar-alt text-[10px]"></i>
+                                2025 - 2027
+                            </span>
+                            <span class="text-xs font-medium text-surface-400">BAMU University</span>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold mb-1">Master of Computer Applications (MCA)</h3>
+                        <p class="text-sm font-semibold text-ink-500 dark:text-ink-400 mb-4">CGPA: 7.8</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag-pill text-xs px-3 py-1.5 bg-white dark:bg-surface-800 text-surface-600 dark:text-surface-300 rounded-lg border border-surface-200 dark:border-surface-700 font-medium">Software Development</span>
+                            <span class="tag-pill text-xs px-3 py-1.5 bg-white dark:bg-surface-800 text-surface-600 dark:text-surface-300 rounded-lg border border-surface-200 dark:border-surface-700 font-medium">Web Technologies</span>
+                            <span class="tag-pill text-xs px-3 py-1.5 bg-white dark:bg-surface-800 text-surface-600 dark:text-surface-300 rounded-lg border border-surface-200 dark:border-surface-700 font-medium">DBMS</span>
+                            <span class="tag-pill text-xs px-3 py-1.5 bg-white dark:bg-surface-800 text-surface-600 dark:text-surface-300 rounded-lg border border-surface-200 dark:border-surface-700 font-medium">DSA</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="reveal card-lift bg-surface-50 dark:bg-surface-900/50 rounded-3xl p-8 border border-surface-200/60 dark:border-surface-800 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-ink-50 dark:bg-ink-900/20 rounded-bl-[80px]"></div>
+                    <div class="relative">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-ink-600 dark:text-ink-400 bg-ink-50 dark:bg-ink-900/20 px-3 py-1.5 rounded-lg w-fit">
+                                <i class="fas fa-calendar-alt text-[10px]"></i>
+                                2022 - 2025
+                            </span>
+                            <span class="text-xs font-medium text-surface-400">BAMU University</span>
+                        </div>
+                        <h3 class="text-xl font-heading font-bold mb-1">Bachelor of Commerce</h3>
+                        <div class="flex flex-wrap gap-2 mt-4">
+                            <span class="tag-pill text-xs px-3 py-1.5 bg-white dark:bg-surface-800 text-surface-600 dark:text-surface-300 rounded-lg border border-surface-200 dark:border-surface-700 font-medium">Financial Accounting</span>
+                            <span class="tag-pill text-xs px-3 py-1.5 bg-white dark:bg-surface-800 text-surface-600 dark:text-surface-300 rounded-lg border border-surface-200 dark:border-surface-700 font-medium">Business Management</span>
+                            <span class="tag-pill text-xs px-3 py-1.5 bg-white dark:bg-surface-800 text-surface-600 dark:text-surface-300 rounded-lg border border-surface-200 dark:border-surface-700 font-medium">Economics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section id="skills" class="py-28 bg-surface-50 dark:bg-surface-900/50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-ink-600 dark:text-ink-400 mb-4">
+                    <span class="w-8 h-px bg-ink-600 dark:bg-ink-400"></span>
+                    Skills
+                    <span class="w-8 h-px bg-ink-600 dark:bg-ink-400"></span>
+                </span>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold">What I Know</h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Frontend -->
+                <div class="reveal card-lift bg-white dark:bg-surface-900/80 rounded-3xl p-8 border border-surface-200/60 dark:border-surface-800">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-ink-50 dark:bg-ink-900/30 flex items-center justify-center">
+                            <i class="fas fa-code text-ink-600 dark:text-ink-400"></i>
+                        </div>
+                        <h3 class="text-lg font-heading font-bold">Frontend</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">HTML</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">CSS</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">JavaScript (ES6+)</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">TypeScript</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">React.js</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">Redux.js</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">Redux-Toolkit</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">Next.js</span>
+                    </div>
+                </div>
+                <!-- Backend -->
+                <div class="reveal card-lift bg-white dark:bg-surface-900/80 rounded-3xl p-8 border border-surface-200/60 dark:border-surface-800">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-ink-50 dark:bg-ink-900/30 flex items-center justify-center">
+                            <i class="fas fa-server text-ink-600 dark:text-ink-400"></i>
+                        </div>
+                        <h3 class="text-lg font-heading font-bold">Backend</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">Python</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">Node.js</span>
+                    </div>
+                </div>
+                <!-- Frameworks -->
+                <div class="reveal card-lift bg-white dark:bg-surface-900/80 rounded-3xl p-8 border border-surface-200/60 dark:border-surface-800">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-ink-50 dark:bg-ink-900/30 flex items-center justify-center">
+                            <i class="fas fa-layer-group text-ink-600 dark:text-ink-400"></i>
+                        </div>
+                        <h3 class="text-lg font-heading font-bold">Frameworks & Libraries</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">Bootstrap</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">Tailwind CSS</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">Express.js</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">DaisyUI</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">Material UI</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">Socket.io</span>
+                    </div>
+                </div>
+                <!-- Tools -->
+                <div class="reveal card-lift bg-white dark:bg-surface-900/80 rounded-3xl p-8 border border-surface-200/60 dark:border-surface-800">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-ink-50 dark:bg-ink-900/30 flex items-center justify-center">
+                            <i class="fas fa-wrench text-ink-600 dark:text-ink-400"></i>
+                        </div>
+                        <h3 class="text-lg font-heading font-bold">Tools & Core Concepts</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">Git</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">GitHub</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">Postman</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">DSA</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">REST APIs</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">Responsive Design</span>
+                        <span class="tag-pill text-sm px-4 py-2 bg-surface-50 dark:bg-surface-800 text-surface-700 dark:text-surface-300 rounded-xl border border-surface-200 dark:border-surface-700 font-medium">OAuth</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="py-28">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-ink-600 dark:text-ink-400 mb-4">
+                    <span class="w-8 h-px bg-ink-600 dark:bg-ink-400"></span>
+                    Projects
+                    <span class="w-8 h-px bg-ink-600 dark:bg-ink-400"></span>
+                </span>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold">Featured Work</h2>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- P1 -->
+                <div class="reveal-s card-lift bg-white dark:bg-surface-900/80 rounded-3xl overflow-hidden border border-surface-200/60 dark:border-surface-800">
+                    <div class="h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop" alt="E-Commerce Platform" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-heading font-bold mb-2">E-Commerce Platform</h3>
+                        <p class="text-sm text-surface-500 dark:text-surface-400 leading-relaxed mb-4">Full-stack e-commerce with auth, product management, cart, and secure payments.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">React</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">Node.js</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">MongoDB</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                            <a href="https://github.com/shrutigaikwad/ecommerce" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5">
+                                <i class="fab fa-github"></i> Source
+                            </a>
+                            <a href="https://ecommerce-demo.vercel.app" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5">
+                                <i class="fas fa-external-link-alt"></i> Live
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- P2 -->
+                <div class="reveal-s card-lift bg-white dark:bg-surface-900/80 rounded-3xl overflow-hidden border border-surface-200/60 dark:border-surface-800" style="transition-delay:0.1s;">
+                    <div class="h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&h=400&fit=crop" alt="Task Management App" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-heading font-bold mb-2">Task Management App</h3>
+                        <p class="text-sm text-surface-500 dark:text-surface-400 leading-relaxed mb-4">Collaborative task manager with drag-and-drop, real-time updates, and team features.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">React</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">Redux</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">Express</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                            <a href="https://github.com/shrutigaikwad/task-manager" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fab fa-github"></i> Source</a>
+                            <a href="https://taskmanager-demo.vercel.app" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fas fa-external-link-alt"></i> Live</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- P3 -->
+                <div class="reveal-s card-lift bg-white dark:bg-surface-900/80 rounded-3xl overflow-hidden border border-surface-200/60 dark:border-surface-800" style="transition-delay:0.2s;">
+                    <div class="h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop" alt="Analytics Dashboard" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-heading font-bold mb-2">Analytics Dashboard</h3>
+                        <p class="text-sm text-surface-500 dark:text-surface-400 leading-relaxed mb-4">Interactive dashboard with data visualization, charts, filters, and export functionality.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">Next.js</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">TypeScript</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">Chart.js</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                            <a href="https://github.com/shrutigaikwad/analytics-dashboard" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fab fa-github"></i> Source</a>
+                            <a href="https://analytics-demo.vercel.app" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fas fa-external-link-alt"></i> Live</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- P4 -->
+                <div class="reveal-s card-lift bg-white dark:bg-surface-900/80 rounded-3xl overflow-hidden border border-surface-200/60 dark:border-surface-800">
+                    <div class="h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&h=400&fit=crop" alt="Social Media App" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-heading font-bold mb-2">Social Media App</h3>
+                        <p class="text-sm text-surface-500 dark:text-surface-400 leading-relaxed mb-4">Social platform with profiles, posts, likes, comments, and real-time notifications.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">React</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">Node.js</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">Socket.io</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                            <a href="https://github.com/shrutigaikwad/social-media" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fab fa-github"></i> Source</a>
+                            <a href="https://socialmedia-demo.vercel.app" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fas fa-external-link-alt"></i> Live</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- P5 -->
+                <div class="reveal-s card-lift bg-white dark:bg-surface-900/80 rounded-3xl overflow-hidden border border-surface-200/60 dark:border-surface-800" style="transition-delay:0.1s;">
+                    <div class="h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1555421689-d68471e189f2?w=600&h=400&fit=crop" alt="Blog Platform" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-heading font-bold mb-2">Blog Platform</h3>
+                        <p class="text-sm text-surface-500 dark:text-surface-400 leading-relaxed mb-4">Modern blog with rich text editor, categories, search, and SEO optimization.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">Next.js</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">MongoDB</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">Tailwind</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                            <a href="https://github.com/shrutigaikwad/blog-platform" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fab fa-github"></i> Source</a>
+                            <a href="https://blogplatform-demo.vercel.app" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fas fa-external-link-alt"></i> Live</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- P6 -->
+                <div class="reveal-s card-lift bg-white dark:bg-surface-900/80 rounded-3xl overflow-hidden border border-surface-200/60 dark:border-surface-800" style="transition-delay:0.2s;">
+                    <div class="h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=600&h=400&fit=crop" alt="Weather App" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-heading font-bold mb-2">Weather Forecast App</h3>
+                        <p class="text-sm text-surface-500 dark:text-surface-400 leading-relaxed mb-4">Location-based weather with interactive maps and 7-day predictions via external APIs.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">React</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">OpenWeather API</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">Tailwind</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                            <a href="https://github.com/shrutigaikwad/weather-app" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fab fa-github"></i> Source</a>
+                            <a href="https://weatherapp-demo.vercel.app" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fas fa-external-link-alt"></i> Live</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- P7 -->
+                <div class="reveal-s card-lift bg-white dark:bg-surface-900/80 rounded-3xl overflow-hidden border border-surface-200/60 dark:border-surface-800">
+                    <div class="h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop" alt="Payment Gateway" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-heading font-bold mb-2">Payment Gateway</h3>
+                        <p class="text-sm text-surface-500 dark:text-surface-400 leading-relaxed mb-4">Secure payment processing with Stripe, transaction history, and invoice generation.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">Node.js</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">React</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">Stripe</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                            <a href="https://github.com/shrutigaikwad/payment-gateway" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fab fa-github"></i> Source</a>
+                            <a href="https://payment-demo.vercel.app" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fas fa-external-link-alt"></i> Live</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- P8 -->
+                <div class="reveal-s card-lift bg-white dark:bg-surface-900/80 rounded-3xl overflow-hidden border border-surface-200/60 dark:border-surface-800" style="transition-delay:0.1s;">
+                    <div class="h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=400&fit=crop" alt="Chat App" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-heading font-bold mb-2">Real-Time Chat App</h3>
+                        <p class="text-sm text-surface-500 dark:text-surface-400 leading-relaxed mb-4">Private messaging, group chats, file sharing, and online status indicators.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">React</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">Socket.io</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">Express</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                            <a href="https://github.com/shrutigaikwad/chat-app" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fab fa-github"></i> Source</a>
+                            <a href="https://chatapp-demo.vercel.app" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fas fa-external-link-alt"></i> Live</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- P9 -->
+                <div class="reveal-s card-lift bg-white dark:bg-surface-900/80 rounded-3xl overflow-hidden border border-surface-200/60 dark:border-surface-800" style="transition-delay:0.2s;">
+                    <div class="h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=400&fit=crop" alt="Health Tracker" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-heading font-bold mb-2">Health Tracker App</h3>
+                        <p class="text-sm text-surface-500 dark:text-surface-400 leading-relaxed mb-4">Activity tracking, nutrition logging, goal setting, and progress visualization dashboards.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">Next.js</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">TypeScript</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">Prisma</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                            <a href="https://github.com/shrutigaikwad/health-tracker" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fab fa-github"></i> Source</a>
+                            <a href="https://healthtracker-demo.vercel.app" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fas fa-external-link-alt"></i> Live</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- P10 -->
+                <div class="reveal-s card-lift bg-white dark:bg-surface-900/80 rounded-3xl overflow-hidden border border-surface-200/60 dark:border-surface-800">
+                    <div class="h-52 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=600&h=400&fit=crop" alt="Portfolio Generator" class="img-zoom w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-heading font-bold mb-2">Portfolio Generator</h3>
+                        <p class="text-sm text-surface-500 dark:text-surface-400 leading-relaxed mb-4">Dynamic portfolio builder with multiple themes, templates, and one-click deployment.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">React</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">Node.js</span>
+                            <span class="text-[11px] px-2.5 py-1 bg-ink-50 dark:bg-ink-900/20 text-ink-600 dark:text-ink-400 rounded-md font-semibold">MongoDB</span>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-surface-100 dark:border-surface-800">
+                            <a href="https://github.com/shrutigaikwad/portfolio-generator" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fab fa-github"></i> Source</a>
+                            <a href="https://portfoliogen-demo.vercel.app" target="_blank" class="text-xs font-semibold text-surface-500 dark:text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 transition-colors flex items-center gap-1.5"><i class="fas fa-external-link-alt"></i> Live</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ EXPERIENCE ============ -->
+    <section id="experience" class="py-28 bg-surface-50 dark:bg-surface-900/50">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-ink-600 dark:text-ink-400 mb-4">
+                    <span class="w-8 h-px bg-ink-600 dark:bg-ink-400"></span>
+                    Experience
+                    <span class="w-8 h-px bg-ink-600 dark:bg-ink-400"></span>
+                </span>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold">Where I've Worked</h2>
+            </div>
+            <div class="max-w-3xl mx-auto">
+                <div class="reveal card-lift bg-white dark:bg-surface-900/80 rounded-3xl p-8 lg:p-10 border border-surface-200/60 dark:border-surface-800 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1 h-full bg-ink-500"></div>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold text-ink-600 dark:text-ink-400 bg-ink-50 dark:bg-ink-900/20 px-3 py-1.5 rounded-lg w-fit">
+                            <i class="fas fa-calendar-alt text-[10px]"></i>
+                            Sep 2024 - Sep 2025
+                        </span>
+                        <span class="text-xs font-medium text-surface-400">1 Year</span>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-1">MERN Stack Developer</h3>
+                    <p class="text-ink-600 dark:text-ink-400 font-semibold text-sm mb-6">Skillhub IT-Solution</p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-ink-500 mt-2 flex-shrink-0"></span>
+                            <span class="text-sm text-surface-600 dark:text-surface-400 leading-relaxed">Developed responsive full-stack web applications using MongoDB, Express.js, React.js, and Node.js (MERN Stack).</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-ink-500 mt-2 flex-shrink-0"></span>
+                            <span class="text-sm text-surface-600 dark:text-surface-400 leading-relaxed">Built and integrated RESTful APIs for efficient front-end and back-end communication.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-ink-500 mt-2 flex-shrink-0"></span>
+                            <span class="text-sm text-surface-600 dark:text-surface-400 leading-relaxed">Collaborated with cross-functional teams to develop, test, and deploy scalable web applications.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-ink-500 mt-2 flex-shrink-0"></span>
+                            <span class="text-sm text-surface-600 dark:text-surface-400 leading-relaxed">Debugged, optimized, and maintained applications, improving performance and code quality.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-1.5 h-1.5 rounded-full bg-ink-500 mt-2 flex-shrink-0"></span>
+                            <span class="text-sm text-surface-600 dark:text-surface-400 leading-relaxed">Used Git/GitHub, followed Agile practices, and implemented clean, reusable code.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ RESUME ============ -->
+    <section id="resume" class="py-28">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-ink-600 dark:text-ink-400 mb-4">
+                    <span class="w-8 h-px bg-ink-600 dark:bg-ink-400"></span>
+                    Resume
+                    <span class="w-8 h-px bg-ink-600 dark:bg-ink-400"></span>
+                </span>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold">My Resume</h2>
+            </div>
+            <div class="max-w-3xl mx-auto reveal">
+                <div class="bg-surface-50 dark:bg-surface-900/50 rounded-3xl p-8 lg:p-12 border border-surface-200/60 dark:border-surface-800 text-center">
+                    <!-- Resume icon -->
+                    <div class="w-20 h-20 mx-auto mb-6 rounded-2xl bg-ink-50 dark:bg-ink-900/30 flex items-center justify-center">
+                        <i class="fas fa-file-alt text-3xl text-ink-500 dark:text-ink-400"></i>
+                    </div>
+                    <h3 class="text-xl font-heading font-bold mb-2">Shruti Gaikwad - Resume</h3>
+                    <p class="text-surface-500 dark:text-surface-400 text-sm mb-8 max-w-md mx-auto">
+                        View my complete resume with education, experience, skills, and projects. You can view it directly or download a copy.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a
+                    href="./assets/resume/shrutis_resume.pdf"
+                    target="_blank"
+                    class="inline-flex items-center gap-2.5 px-8 py-3.5 border border-surface-300 dark:border-surface-700 hover:border-ink-500 dark:hover:border-ink-500 rounded-xl font-semibold text-sm transition-colors duration-300">
+                    <i class="fas fa-eye text-[11px]"></i>
+                    View Resume
+                    </a>
+                        <a href="./assets/resume/shrutis_resume.pdf" download class="inline-flex items-center gap-2.5 px-8 py-3.5 border border-surface-300 dark:border-surface-700 hover:border-ink-500 dark:hover:border-ink-500 rounded-xl font-semibold text-sm transition-colors duration-300">
+                            <i class="fas fa-download text-[11px]"></i>
+                            Download PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="py-28">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <span class="inline-flex items-center gap-2 text-xs font-semibold tracking-widest uppercase text-ink-600 dark:text-ink-400 mb-4">
+                    <span class="w-8 h-px bg-ink-600 dark:bg-ink-400"></span>
+                    Contact
+                    <span class="w-8 h-px bg-ink-600 dark:bg-ink-400"></span>
+                </span>
+                <h2 class="text-3xl md:text-4xl font-heading font-bold">Get In Touch</h2>
+            </div>
+            <div class="grid lg:grid-cols-5 gap-10 max-w-6xl mx-auto">
+                <!-- Info -->
+                <div class="lg:col-span-2 reveal-l space-y-6">
+                    <h3 class="text-xl font-heading font-bold">Let's work together</h3>
+                    <p class="text-surface-500 dark:text-surface-400 text-[15px] leading-relaxed">
+                        Have a project in mind or just want to say hello? Feel free to reach out. I'm always open to new opportunities and collaborations.
+                    </p>
+                    <div class="space-y-4">
+                        <a href="#" class="flex items-center gap-4 p-4 rounded-2xl bg-surface-50 dark:bg-surface-900/50 border border-surface-200/60 dark:border-surface-800 hover:border-ink-300 dark:hover:border-ink-700 transition-colors group">
+                            <div class="w-12 h-12 rounded-xl bg-ink-50 dark:bg-ink-900/30 flex items-center justify-center flex-shrink-0 group-hover:bg-ink-100 dark:group-hover:bg-ink-900/50 transition-colors">
+                                <i class="fas fa-user text-ink-500 dark:text-ink-400 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-surface-400 mb-0.5">Name</p>
+                                <p class="text-sm font-semibold">Shruti Gaikwad</p>
+                            </div>
+                        </a>
+                        <a href="mailto:gaikwadshrutii0115@gmail.com" class="flex items-center gap-4 p-4 rounded-2xl bg-surface-50 dark:bg-surface-900/50 border border-surface-200/60 dark:border-surface-800 hover:border-ink-300 dark:hover:border-ink-700 transition-colors group">
+                            <div class="w-12 h-12 rounded-xl bg-ink-50 dark:bg-ink-900/30 flex items-center justify-center flex-shrink-0 group-hover:bg-ink-100 dark:group-hover:bg-ink-900/50 transition-colors">
+                                <i class="fas fa-envelope text-ink-500 dark:text-ink-400 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-surface-400 mb-0.5">Email</p>
+                                <p class="text-sm font-semibold break-all">gaikwadshrutii0115@gmail.com</p>
+                            </div>
+                        </a>
+                        <a href="tel:+919970563591" class="flex items-center gap-4 p-4 rounded-2xl bg-surface-50 dark:bg-surface-900/50 border border-surface-200/60 dark:border-surface-800 hover:border-ink-300 dark:hover:border-ink-700 transition-colors group">
+                            <div class="w-12 h-12 rounded-xl bg-ink-50 dark:bg-ink-900/30 flex items-center justify-center flex-shrink-0 group-hover:bg-ink-100 dark:group-hover:bg-ink-900/50 transition-colors">
+                                <i class="fas fa-phone text-ink-500 dark:text-ink-400 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-surface-400 mb-0.5">Phone</p>
+                                <p class="text-sm font-semibold">+91 9970563591</p>
+                            </div>
+                        </a>
+                        <a href="https://linkedin.com/in/shruti-gaikwad-9270bb308" target="_blank" class="flex items-center gap-4 p-4 rounded-2xl bg-surface-50 dark:bg-surface-900/50 border border-surface-200/60 dark:border-surface-800 hover:border-ink-300 dark:hover:border-ink-700 transition-colors group">
+                            <div class="w-12 h-12 rounded-xl bg-ink-50 dark:bg-ink-900/30 flex items-center justify-center flex-shrink-0 group-hover:bg-ink-100 dark:group-hover:bg-ink-900/50 transition-colors">
+                                <i class="fab fa-linkedin-in text-ink-500 dark:text-ink-400 text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-[10px] font-bold uppercase tracking-wider text-surface-400 mb-0.5">LinkedIn</p>
+                                <p class="text-sm font-semibold">linkedin.com/in/shruti-gaikwad</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="lg:col-span-3 reveal-r">
+                    <form id="contactForm" class="bg-white dark:bg-surface-900/80 rounded-3xl p-8 lg:p-10 border border-surface-200/60 dark:border-surface-800 space-y-5">
+                        <div>
+                            <label for="cName" class="block text-xs font-bold uppercase tracking-wider text-surface-500 dark:text-surface-400 mb-2">Your Name</label>
+                            <input type="text" id="cName" name="name" required placeholder="Shruti Gaikwad" class="field w-full px-4 py-3.5 rounded-xl bg-surface-50 dark:bg-surface-800 border border-surface-200 dark:border-surface-700 text-sm placeholder-surface-400 dark:placeholder-surface-500 focus:outline-none focus:border-ink-500 dark:focus:border-ink-500 transition-all">
+                        </div>
+                        <div>
+                            <label for="cEmail" class="block text-xs font-bold uppercase tracking-wider text-surface-500 dark:text-surface-400 mb-2">Your Email</label>
+                            <input type="email" id="cEmail" name="email" required placeholder="hello@example.com" class="field w-full px-4 py-3.5 rounded-xl bg-surface-50 dark:bg-surface-800 border border-surface-200 dark:border-surface-700 text-sm placeholder-surface-400 dark:placeholder-surface-500 focus:outline-none focus:border-ink-500 dark:focus:border-ink-500 transition-all">
+                        </div>
+                        <div>
+                            <label for="cPhone" class="block text-xs font-bold uppercase tracking-wider text-surface-500 dark:text-surface-400 mb-2">Your Phone</label>
+                            <input type="tel" id="cPhone" name="phone" placeholder="+91 9970563591" class="field w-full px-4 py-3.5 rounded-xl bg-surface-50 dark:bg-surface-800 border border-surface-200 dark:border-surface-700 text-sm placeholder-surface-400 dark:placeholder-surface-500 focus:outline-none focus:border-ink-500 dark:focus:border-ink-500 transition-all">
+                        </div>
+                        <div>
+                            <label for="cMsg" class="block text-xs font-bold uppercase tracking-wider text-surface-500 dark:text-surface-400 mb-2">Your Message</label>
+                            <textarea id="cMsg" name="message" rows="4" required placeholder="Tell me about your project..." class="field w-full px-4 py-3.5 rounded-xl bg-surface-50 dark:bg-surface-800 border border-surface-200 dark:border-surface-700 text-sm placeholder-surface-400 dark:placeholder-surface-500 focus:outline-none focus:border-ink-500 dark:focus:border-ink-500 transition-all resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="btn-fill w-full px-6 py-4 bg-ink-600 hover:bg-ink-700 text-white rounded-xl font-bold text-sm shadow-lg shadow-ink-600/20 flex items-center justify-center gap-2">
+                            Send Message <i class="fas fa-paper-plane text-[11px]"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="py-8 border-t border-surface-200 dark:border-surface-800">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-sm text-surface-400">&copy; 2025 Shruti Gaikwad. All rights reserved.</p>
+                <div class="flex items-center gap-3">
+                    <a href="https://linkedin.com/in/shruti-gaikwad-9270bb308" target="_blank" class="w-9 h-9 rounded-xl border border-surface-200 dark:border-surface-700 flex items-center justify-center text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 hover:border-ink-400 transition-all duration-300">
+                        <i class="fab fa-linkedin-in text-xs"></i>
+                    </a>
+                    <a href="https://github.com/shrutigaikwad" target="_blank" class="w-9 h-9 rounded-xl border border-surface-200 dark:border-surface-700 flex items-center justify-center text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 hover:border-ink-400 transition-all duration-300">
+                        <i class="fab fa-github text-xs"></i>
+                    </a>
+                    <a href="mailto:gaikwadshrutii0115@gmail.com" class="w-9 h-9 rounded-xl border border-surface-200 dark:border-surface-700 flex items-center justify-center text-surface-400 hover:text-ink-600 dark:hover:text-ink-400 hover:border-ink-400 transition-all duration-300">
+                        <i class="fas fa-envelope text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ RESUME MODAL ============ -->
+    <div id="resumeOverlay" class="resume-overlay" onclick="closeResumeModal(event)">
+        <div class="resume-modal" onclick="event.stopPropagation()">
+            <div class="resume-modal-header">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-lg bg-ink-50 dark:bg-ink-900/30 flex items-center justify-center">
+                        <i class="fas fa-file-alt text-ink-500 dark:text-ink-400 text-xs"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-bold">Shruti Gaikwad</p>
+                        <p class="text-[10px] text-surface-400">Resume / CV</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a href="resume/Shruti_Gaikwad_Resume.pdf" download class="inline-flex items-center gap-1.5 px-4 py-2 bg-ink-600 hover:bg-ink-700 text-white rounded-lg text-xs font-semibold transition-colors">
+                        <i class="fas fa-download text-[10px]"></i>
+                        Download
+                    </a>
+                    <button onclick="closeResumeModal()" class="w-8 h-8 rounded-lg border border-surface-200 dark:border-surface-700 flex items-center justify-center text-surface-500 hover:text-red-500 hover:border-red-300 transition-colors">
+                        <i class="fas fa-times text-xs"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="resume-modal-body">
+                <!--
+                    ============================================
+                    RESUME PDF PATH
+                    Update the src below to point to your resume PDF.
+                    Default: resume/Shruti_Gaikwad_Resume.pdf
+                    ============================================
+                -->
+                <iframe id="resumeFrame" src="resume/Shruti_Gaikwad_Resume.pdf" title="Shruti Gaikwad Resume"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top -->
+    <a href="#hero" id="btt" class="fixed bottom-6 right-6 w-11 h-11 bg-ink-600 text-white rounded-xl shadow-lg shadow-ink-600/25 flex items-center justify-center opacity-0 invisible transition-all duration-400 hover:bg-ink-700 z-50">
+        <i class="fas fa-arrow-up text-sm"></i>
+    </a>
+
+    <script>
+        // Theme
+        const root = document.documentElement;
+        const setTheme = (d) => { d ? (root.classList.add('dark'), localStorage.setItem('theme','dark')) : (root.classList.remove('dark'), localStorage.setItem('theme','light')); };
+        if (localStorage.getItem('theme')==='dark' || (!localStorage.getItem('theme') && matchMedia('(prefers-color-scheme:dark)').matches)) setTheme(true);
+        document.querySelectorAll('#themeBtn,#themeBtnM').forEach(b => b.addEventListener('click', () => setTheme(!root.classList.contains('dark'))));
+
+        // Hamburger
+        const ham = document.getElementById('hamBtn'), mob = document.getElementById('mobMenu');
+        ham.addEventListener('click', () => { ham.classList.toggle('on'); mob.classList.toggle('hidden'); });
+        document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => { ham.classList.remove('on'); mob.classList.add('hidden'); }));
+
+        // Nav scroll
+        const nav = document.getElementById('nav');
+        addEventListener('scroll', () => {
+            nav.classList.toggle('bg-white/80', scrollY > 40);
+            nav.classList.toggle('dark:bg-surface-950/80', scrollY > 40);
+            nav.classList.toggle('nav-glass', scrollY > 40);
+            nav.classList.toggle('shadow-sm', scrollY > 40);
+            nav.classList.toggle('border-b', scrollY > 40);
+            nav.classList.toggle('border-surface-100', scrollY > 40);
+            nav.classList.toggle('dark:border-surface-800', scrollY > 40);
+        });
+
+        // Back to top
+        const btt = document.getElementById('btt');
+        addEventListener('scroll', () => {
+            btt.classList.toggle('opacity-0', scrollY < 500);
+            btt.classList.toggle('invisible', scrollY < 500);
+            btt.classList.toggle('opacity-100', scrollY >= 500);
+            btt.classList.toggle('visible', scrollY >= 500);
+        });
+
+        // Reveal on scroll
+        const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('.reveal,.reveal-l,.reveal-r,.reveal-s').forEach(el => io.observe(el));
+
+        // Active nav
+        const secs = document.querySelectorAll('section[id]');
+        addEventListener('scroll', () => {
+            let cur = '';
+            secs.forEach(s => { if (scrollY >= s.offsetTop - 120) cur = s.id; });
+            document.querySelectorAll('.nav-link').forEach(a => {
+                a.classList.toggle('text-ink-600', a.getAttribute('href') === '#'+cur);
+                a.classList.toggle('dark:text-ink-400', a.getAttribute('href') === '#'+cur);
+                a.classList.toggle('text-surface-500', a.getAttribute('href') !== '#'+cur);
+                a.classList.toggle('dark:text-surface-400', a.getAttribute('href') !== '#'+cur);
+            });
+        });
+
+        // Contact form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const b = this.querySelector('button[type="submit"]');
+            b.innerHTML = '<i class="fas fa-check text-[11px]"></i> Sent!';
+            b.classList.add('bg-green-600','shadow-green-600/25');
+            b.classList.remove('bg-ink-600','shadow-ink-600/25');
+            setTimeout(() => { b.innerHTML = '<i class="fas fa-paper-plane text-[11px]"></i> Send Message'; b.classList.remove('bg-green-600','shadow-green-600/25'); b.classList.add('bg-ink-600','shadow-ink-600/25'); this.reset(); }, 2000);
+        });
+
+        // Resume Modal
+        function openResumeModal() {
+            const overlay = document.getElementById('resumeOverlay');
+            overlay.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeResumeModal(e) {
+            if (e && e.target !== e.currentTarget) return;
+            const overlay = document.getElementById('resumeOverlay');
+            overlay.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeResumeModal(); });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+    emailjs.init({
+        publicKey: "v1_m4JgVKnZScG9Ho",
+    });
+
+    const form = document.getElementById("contactForm");
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const button = form.querySelector("button[type='submit']");
+        const originalText = button.innerHTML;
+
+        button.innerHTML = "Sending...";
+        button.disabled = true;
+
+        emailjs.sendForm(
+            "service_portfolio",
+            "template_tjnyg7m",
+            this
+        )
+        .then(() => {
+            alert("✅ Message sent successfully!");
+            form.reset();
+        })
+        .catch((error) => {
+            console.error(error);
+            alert("❌ Failed to send message. Please try again.");
+        })
+        .finally(() => {
+            button.innerHTML = originalText;
+            button.disabled = false;
+        });
+    });
+</script>
+</body>
+</html>
